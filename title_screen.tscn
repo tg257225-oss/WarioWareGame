@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://oi3ahh0psdgp"]
+
+[ext_resource type="Script" uid="uid://l17ly00ad531" path="res://title_screen.gd" id="1_ak2if"]
+[ext_resource type="Texture2D" uid="uid://c5kjr7akxuqf4" path="res://thumb-1920-997294.png" id="1_v6p8y"]
+
+[node name="Title Screen" type="Node2D" unique_id=1499155151]
+script = ExtResource("1_ak2if")
+
+[node name="Background" type="TextureRect" parent="." unique_id=313994517]
+texture_filter = 1
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_v6p8y")
+expand_mode = 1
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=2037089277]
+texture_filter = 2
+clip_contents = false
+offset_left = 394.0
+offset_top = 50.0
+offset_right = 774.0
+offset_bottom = 269.0
+theme_override_constants/outline_size = 21
+theme_override_font_sizes/normal_font_size = 72
+text = "KirbyWare"
+scroll_active = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1626632945]
+offset_left = 468.0
+offset_top = 154.0
+offset_right = 683.0
+offset_bottom = 523.0
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=1621112254]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.6117647, 0.8745098, 1)
+theme_override_constants/outline_size = 21
+theme_override_font_sizes/font_size = 29
+text = "Start Game"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=303059048]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.6117647, 0.8745098, 1)
+theme_override_constants/outline_size = 21
+theme_override_font_sizes/font_size = 29
+text = "Settings"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1319509830]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.6117647, 0.8745098, 1)
+theme_override_constants/outline_size = 21
+theme_override_font_sizes/font_size = 29
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
